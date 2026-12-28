@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<data-extraction-rules>
+    <cloud-backup>
+        <exclude domain="file" path="virtual_spaces/" />
+        <exclude domain="file" path="asset_vault/" />
+        <exclude domain="file" path="crash_spool/" />
+    </cloud-backup>
+    <device-transfer>
+        <exclude domain="file" path="asset_vault/" />
+        <exclude domain="file" path="crash_spool/" />
+    </device-transfer>
+</data-extraction-rules>

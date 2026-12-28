@@ -1,0 +1,6 @@
+{
+  "name": "Nexus Space",
+  "description": "Isolated Android workspace manager, game compatibility diagnostics, and SAF APK/OBB storage engine.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
