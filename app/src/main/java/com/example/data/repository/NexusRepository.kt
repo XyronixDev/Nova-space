@@ -41,7 +41,8 @@ class NexusRepository(
     private val virtualizationCore: VirtualizationCore,
     private val gameCompatibility: GameCompatibilityEngine,
     private val googleServices: GoogleServicesCompatLayer,
-    private val resourceEngine: ResourceOptimizationEngine
+    private val resourceEngine: ResourceOptimizationEngine,
+    private val deviceInfoHelper: com.example.engine.DeviceInfoHelper
 ) {
     val instances: Flow<List<VirtualInstanceEntity>> = database.virtualInstanceDao().observeAll()
     val importedAssets: Flow<List<ImportedAssetEntity>> = database.importedAssetDao().observeAll()
@@ -372,4 +373,47 @@ class NexusRepository(
     suspend fun setEncryptManifests(enabled: Boolean) = preferencesStore.setEncryptManifests(enabled)
     suspend fun setPreferLandscape(enabled: Boolean) = preferencesStore.setPreferLandscape(enabled)
     suspend fun setShowTechnicalNotices(enabled: Boolean) = preferencesStore.setShowTechnicalNotices(enabled)
+    suspend fun setShowGoogleSuiteCard(enabled: Boolean) = preferencesStore.setShowGoogleSuiteCard(enabled)
+
+    suspend fun setSecretInstance(instanceId: String, hidden: Boolean) {
+        preferencesStore.setSecretInstance(instanceId, hidden)
+        logEvent(
+            category = "WORKSPACE",
+            title = if (hidden) "Moved clone to Secret Zone" else "Restored clone from Secret Zone",
+            detail = "Workspace ID ${instanceId.take(8)}… updated.",
+            severity = "INFO"
+        )
+    }
+
+    suspend fun setSecretPin(pin: String) {
+        preferencesStore.setSecretPin(pin)
+        logEvent(
+            category = "SYSTEM",
+            title = "Secret Zone PIN updated",
+            detail = "Salted SHA-256 PIN digest saved locally in DataStore.",
+            severity = "SUCCESS"
+        )
+    }
+
+    fun verifySecretPin(pin: String, prefs: UserPreferences): Boolean = preferencesStore.verifyPin(pin, prefs)
+
+    fun getDeviceSpecs(
+        resources: DeviceResourceSnapshot?,
+        capabilities: VirtualizationCapabilityReport?
+    ): List<com.example.engine.RealDeviceSpec> = deviceInfoHelper.collectSpecs(resources, capabilities)
+
+    fun openSystemAddGoogleAccount(): Result<Unit> = deviceInfoHelper.openSystemAddGoogleAccount()
+
+    fun openGooglePlayStore(): Result<Unit> = deviceInfoHelper.openGooglePlayStore()
+
+    suspend fun killAllCloneCaches(): Long = withContext(Dispatchers.IO) {
+        val freed = resourceEngine.reclaimAppCache()
+        logEvent(
+            category = "SYSTEM",
+            title = "Killed clone caches & refreshed spaces",
+            detail = "Reclaimed $freed bytes from in-app cache.",
+            severity = "SUCCESS"
+        )
+        freed
+    }
 }

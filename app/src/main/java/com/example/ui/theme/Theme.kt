@@ -7,6 +7,43 @@ import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import com.example.data.local.ThemeMode
 
+private val CloneXLightColorScheme = lightColorScheme(
+    primary = CloneXBlue,
+    onPrimary = CloneXSurface,
+    primaryContainer = CloneXBluePillBg,
+    onPrimaryContainer = CloneXBlueDeep,
+    secondary = CloneXViolet,
+    onSecondary = CloneXSurface,
+    secondaryContainer = ColorTokens.VioletTint,
+    onSecondaryContainer = CloneXViolet,
+    tertiary = EmeraldLightTertiary,
+    onTertiary = CloneXSurface,
+    tertiaryContainer = EmeraldLightContainer,
+    onTertiaryContainer = EmeraldLightTertiary,
+    error = CrimsonAlert,
+    onError = CloneXSurface,
+    errorContainer = ColorTokens.RedTint,
+    onErrorContainer = CrimsonAlert,
+    background = CloneXCanvas,
+    onBackground = CloneXTextPrimary,
+    surface = CloneXSurface,
+    onSurface = CloneXTextPrimary,
+    surfaceVariant = CloneXContainer,
+    onSurfaceVariant = CloneXTextSecondary,
+    surfaceContainerLowest = CloneXSurface,
+    surfaceContainerLow = CloneXSurfaceSoft,
+    surfaceContainer = CloneXSurface,
+    surfaceContainerHigh = CloneXContainer,
+    surfaceContainerHighest = CloneXContainerHigh,
+    outline = CloneXOutline,
+    outlineVariant = CloneXOutlineVariant
+)
+
+private object ColorTokens {
+    val VioletTint = androidx.compose.ui.graphics.Color(0xFFEDE9FE)
+    val RedTint = androidx.compose.ui.graphics.Color(0xFFFEE2E2)
+}
+
 private val NexusDarkColorScheme = darkColorScheme(
     primary = ElectricCyan,
     onPrimary = OnElectricCyan,
@@ -39,50 +76,18 @@ private val NexusDarkColorScheme = darkColorScheme(
     outlineVariant = ObsidianOutlineVariant
 )
 
-private val NexusLightColorScheme = lightColorScheme(
-    primary = CyanLightPrimary,
-    onPrimary = SlateLightSurface,
-    primaryContainer = CyanLightContainer,
-    onPrimaryContainer = CyanLightPrimary,
-    secondary = AmberLightSecondary,
-    onSecondary = SlateLightSurface,
-    secondaryContainer = AmberLightContainer,
-    onSecondaryContainer = AmberLightSecondary,
-    tertiary = EmeraldLightTertiary,
-    onTertiary = SlateLightSurface,
-    tertiaryContainer = EmeraldLightContainer,
-    onTertiaryContainer = EmeraldLightTertiary,
-    error = CrimsonAlert,
-    onError = SlateLightSurface,
-    errorContainer = CrimsonContainer,
-    onErrorContainer = SlateLightSurface,
-    background = SlateLightCanvas,
-    onBackground = SlateLightTextPrimary,
-    surface = SlateLightSurface,
-    onSurface = SlateLightTextPrimary,
-    surfaceVariant = SlateLightContainer,
-    onSurfaceVariant = SlateLightTextSecondary,
-    surfaceContainerLowest = SlateLightSurface,
-    surfaceContainerLow = SlateLightSurface,
-    surfaceContainer = SlateLightContainer,
-    surfaceContainerHigh = SlateLightContainerHigh,
-    surfaceContainerHighest = SlateLightOutline,
-    outline = SlateLightOutline,
-    outlineVariant = SlateLightContainerHigh
-)
-
 @Composable
 fun NexusSpaceTheme(
-    themeMode: ThemeMode = ThemeMode.OBSIDIAN,
+    themeMode: ThemeMode = ThemeMode.LIGHT,
     content: @Composable () -> Unit
 ) {
     val useDark = when (themeMode) {
-        ThemeMode.OBSIDIAN -> true
         ThemeMode.LIGHT -> false
+        ThemeMode.OBSIDIAN -> true
         ThemeMode.SYSTEM -> isSystemInDarkTheme()
     }
     MaterialTheme(
-        colorScheme = if (useDark) NexusDarkColorScheme else NexusLightColorScheme,
+        colorScheme = if (useDark) NexusDarkColorScheme else CloneXLightColorScheme,
         typography = NexusTypography,
         shapes = NexusShapes,
         content = content

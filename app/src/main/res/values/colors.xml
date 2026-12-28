@@ -1,8 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="obsidian_canvas">#090D14</color>
-    <color name="electric_cyan">#38BDF8</color>
-    <color name="hyper_amber">#F59E0B</color>
+    <color name="clonex_bg_light">#EEF5FF</color>
+    <color name="clonex_blue_primary">#1E6BFF</color>
+    <color name="clonex_cyan_accent">#00C6FF</color>
+    <color name="clonex_violet_accent">#6C47FF</color>
+    <color name="clonex_gold_pro">#F59E0B</color>
     <color name="emerald_ready">#10B981</color>
     <color name="crimson_alert">#EF4444</color>
 </resources>

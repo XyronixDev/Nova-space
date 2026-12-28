@@ -31,6 +31,7 @@ class AppContainer(context: Context) {
     val resourceOptimizationEngine: ResourceOptimizationEngine = ResourceOptimizationEngine(appContext)
     val crashRecoveryManager: CrashRecoveryManager = CrashRecoveryManager(appContext)
     val virtualizationCore: VirtualizationCore = VirtualizationCore(appContext, keystoreVaultManager)
+    val deviceInfoHelper: com.example.engine.DeviceInfoHelper = com.example.engine.DeviceInfoHelper(appContext)
     val gameCompatibilityEngine: GameCompatibilityEngine = GameCompatibilityEngine(
         packageDiscovery = packageDiscoveryEngine,
         googleServices = googleServicesCompatLayer,
@@ -48,6 +49,7 @@ class AppContainer(context: Context) {
         virtualizationCore = virtualizationCore,
         gameCompatibility = gameCompatibilityEngine,
         googleServices = googleServicesCompatLayer,
-        resourceEngine = resourceOptimizationEngine
+        resourceEngine = resourceOptimizationEngine,
+        deviceInfoHelper = deviceInfoHelper
     )
 }

@@ -188,11 +188,13 @@ fun NexusAppShell(viewModel: NexusViewModel) {
                         composable(NexusDestination.Home.route) {
                             HomeDashboardScreen(
                                 instances = instances,
-                                assets = assets,
-                                recentActivity = recentActivity,
+                                hostApps = hostApps,
                                 resources = resources,
+                                googleServicesReport = googleReport,
                                 capabilities = capabilities,
-                                showTechnicalNotices = preferences.showTechnicalNotices,
+                                showGoogleSuiteCard = preferences.showGoogleSuiteCard,
+                                secretInstanceIds = preferences.secretInstanceIds,
+                                hasSecretPin = preferences.hasSecretPin,
                                 onAddAppClick = {
                                     openAppsPicker = true
                                     viewModel.refreshHostApps()
@@ -201,11 +203,15 @@ fun NexusAppShell(viewModel: NexusViewModel) {
                                 onOpenGamesClick = { navigateTo(NexusDestination.Games) },
                                 onOpenStorageClick = { navigateTo(NexusDestination.Storage) },
                                 onOpenSettingsClick = { navigateTo(NexusDestination.Settings) },
-                                onRefreshClick = {
-                                    viewModel.refreshSystemDiagnostics()
-                                    viewModel.runGameCompatibilityScan()
-                                },
-                                onLaunchInstance = viewModel::launchInstance
+                                onLaunchInstance = viewModel::launchInstance,
+                                onLaunchPlayStore = viewModel::openGooglePlayStore,
+                                onToggleGoogleSuite = viewModel::toggleGoogleSuiteCard,
+                                onAddGoogleAccount = viewModel::openAddGoogleAccount,
+                                onKillAllClones = viewModel::killAllClones,
+                                onGetDeviceSpecs = viewModel::getDeviceSpecs,
+                                onSetSecretPin = viewModel::setSecretPin,
+                                onVerifySecretPin = viewModel::verifySecretPin,
+                                onToggleSecretInstance = viewModel::setSecretInstance
                             )
                         }
                         composable(NexusDestination.Apps.route) {

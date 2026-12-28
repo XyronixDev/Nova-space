@@ -3,13 +3,17 @@ package com.example
 import android.content.Context
 import androidx.test.core.app.ApplicationProvider
 import com.example.core.Formatters
+import com.example.data.local.PreferencesStore
 import com.example.engine.ApkInspectorEngine
+import com.example.engine.DeviceInfoHelper
 import com.example.engine.GameCompatibilityEngine
 import com.example.engine.GoogleServicesCompatLayer
 import com.example.engine.KeystoreVaultManager
 import com.example.engine.PackageDiscoveryEngine
 import com.example.engine.ResourceOptimizationEngine
 import com.example.engine.VirtualStorageManager
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotEquals
@@ -28,9 +32,9 @@ import java.util.zip.ZipOutputStream
 class NexusSpaceEnginesTest {
 
     @Test
-    fun appNameMatchesNexusSpace() {
+    fun appNameMatchesCloneXPro() {
         val context = ApplicationProvider.getApplicationContext<Context>()
-        assertEquals("Nexus Space", context.getString(R.string.app_name))
+        assertEquals("CloneX Pro", context.getString(R.string.app_name))
     }
 
     @Test
@@ -138,5 +142,30 @@ class NexusSpaceEnginesTest {
         assertEquals(0.5f, Formatters.percent(50L, 100L), 0.001f)
         assertEquals("0f", Formatters.percent(10L, 0L).toInt().toString() + "f")
         assertEquals("Not verified", Formatters.shortHash(""))
+    }
+
+    @Test
+    fun deviceInfoHelperReturnsRealNonEmptySpecs() {
+        val context = ApplicationProvider.getApplicationContext<Context>()
+        val helper = DeviceInfoHelper(context)
+        val specs = helper.collectSpecs(resources = null, capabilities = null)
+        assertTrue(specs.size >= 10)
+        assertTrue(specs.any { it.label == "Android Version" && it.value.contains("API") })
+        assertTrue(specs.any { it.label == "Keystore AES-256" })
+    }
+
+    @Test
+    fun preferencesStoreHashesAndVerifiesSecretPinWithSalt() {
+        val context = ApplicationProvider.getApplicationContext<Context>()
+        val store = PreferencesStore(context)
+        runBlocking {
+            store.setSecretPin("4826")
+            val prefs = store.preferencesFlow.first()
+            assertTrue(prefs.hasSecretPin)
+            assertNotEquals("4826", prefs.secretPinHash)
+            assertTrue(prefs.secretPinSalt.isNotBlank())
+            assertTrue(store.verifyPin("4826", prefs))
+            assertFalse(store.verifyPin("0000", prefs))
+        }
     }
 }

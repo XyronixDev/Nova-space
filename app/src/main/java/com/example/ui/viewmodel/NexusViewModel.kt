@@ -311,6 +311,58 @@ class NexusViewModel(
     fun setPreferLandscape(enabled: Boolean) = safeLaunch { runCatching { repository.setPreferLandscape(enabled) } }
     fun setShowTechnicalNotices(enabled: Boolean) = safeLaunch { runCatching { repository.setShowTechnicalNotices(enabled) } }
 
+    fun toggleGoogleSuiteCard() = safeLaunch {
+        val next = !preferences.value.showGoogleSuiteCard
+        runCatching { repository.setShowGoogleSuiteCard(next) }
+            .onSuccess {
+                _toastMessage.tryEmit(
+                    if (next) "Google Suite tile restored to CloneX space"
+                    else "Google Suite tile hidden from home grid"
+                )
+            }
+    }
+
+    fun openAddGoogleAccount() {
+        repository.openSystemAddGoogleAccount()
+            .onFailure { _toastMessage.tryEmit("Unable to open system account settings: ${it.message}") }
+    }
+
+    fun openGooglePlayStore() {
+        repository.openGooglePlayStore()
+            .onFailure { _toastMessage.tryEmit("Google Play Store is not installed on this device.") }
+    }
+
+    fun getDeviceSpecs() = repository.getDeviceSpecs(_resources.value, _capabilities.value)
+
+    fun setSecretInstance(instanceId: String, hidden: Boolean) = safeLaunch {
+        runCatching { repository.setSecretInstance(instanceId, hidden) }
+            .onSuccess {
+                _toastMessage.tryEmit(
+                    if (hidden) "Moved clone to Secret Zone" else "Restored clone to main space"
+                )
+            }
+    }
+
+    fun setSecretPin(pin: String) = safeLaunch {
+        if (pin.length < 4) {
+            _toastMessage.tryEmit("PIN must be at least 4 digits")
+            return@safeLaunch
+        }
+        runCatching { repository.setSecretPin(pin) }
+            .onSuccess { _toastMessage.tryEmit("Secret Zone PIN saved") }
+    }
+
+    fun verifySecretPin(pin: String): Boolean = repository.verifySecretPin(pin, preferences.value)
+
+    fun killAllClones() = safeLaunch {
+        runCatching { repository.killAllCloneCaches() }
+            .onSuccess { freed ->
+                runCatching { _resources.value = repository.captureResources() }
+                _toastMessage.tryEmit("Stopped workspace caches • Freed ${Formatters.formatBytes(freed)}")
+            }
+            .onFailure { _toastMessage.tryEmit("Cleanup failed: ${it.message}") }
+    }
+
     class Factory(private val repository: NexusRepository) : ViewModelProvider.Factory {
         @Suppress("UNCHECKED_CAST")
         override fun <T : ViewModel> create(modelClass: Class<T>): T {

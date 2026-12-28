@@ -22,6 +22,6 @@ dependencyResolutionManagement {
   }
 }
 
-rootProject.name = "Nexus Space"
+rootProject.name = "CloneX Pro"
 
 include(":app")

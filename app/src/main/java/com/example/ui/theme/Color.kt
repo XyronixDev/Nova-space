@@ -2,7 +2,36 @@ package com.example.ui.theme
 
 import androidx.compose.ui.graphics.Color
 
-// Obsidian Dark Palette
+// CloneX Pro Signature Light Glass Palette (Matches User Reference)
+val CloneXCanvas = Color(0xFFEEF5FF)
+val CloneXSurface = Color(0xFFFFFFFF)
+val CloneXSurfaceSoft = Color(0xFFF4F8FF)
+val CloneXContainer = Color(0xFFE7F0FE)
+val CloneXContainerHigh = Color(0xFFD9E8FE)
+val CloneXOutline = Color(0xFFD1E1F8)
+val CloneXOutlineVariant = Color(0xFFE3EEFD)
+val CloneXTextPrimary = Color(0xFF0E1B33)
+val CloneXTextSecondary = Color(0xFF5A6D8C)
+
+val CloneXBlue = Color(0xFF1E6BFF)
+val CloneXBlueDeep = Color(0xFF144FE0)
+val CloneXCyan = Color(0xFF1DB8FF)
+val CloneXViolet = Color(0xFF6C47FF)
+val CloneXBluePillBg = Color(0xFFDCEBFF)
+val CloneXGold = Color(0xFFF59E0B)
+val CloneXGoldBg = Color(0xFFFFF8E6)
+
+val EmeraldReady = Color(0xFF10B981)
+val EmeraldContainer = Color(0xFF062E24)
+val OnEmerald = Color(0xFF022018)
+val EmeraldLightContainer = Color(0xFFD1FAE5)
+val EmeraldLightTertiary = Color(0xFF059669)
+
+val CrimsonAlert = Color(0xFFEF4444)
+val CrimsonContainer = Color(0xFF3B1014)
+val OnCrimson = Color(0xFF2B0709)
+
+// Obsidian Dark Palette (Optional via Settings)
 val ObsidianCanvas = Color(0xFF090D14)
 val ObsidianSurface = Color(0xFF0F1622)
 val ObsidianContainerLow = Color(0xFF111824)
@@ -13,36 +42,9 @@ val ObsidianOutline = Color(0xFF2B3B55)
 val ObsidianOutlineVariant = Color(0xFF1E2A3D)
 val ObsidianTextPrimary = Color(0xFFEBF2FA)
 val ObsidianTextSecondary = Color(0xFF9FB0C7)
-
-// Brand Accents
 val ElectricCyan = Color(0xFF38BDF8)
-val ElectricCyanDim = Color(0xFF0284C7)
 val ElectricCyanContainer = Color(0xFF0C2D45)
 val OnElectricCyan = Color(0xFF031926)
-
 val HyperAmber = Color(0xFFF59E0B)
 val HyperAmberContainer = Color(0xFF3B2405)
 val OnHyperAmber = Color(0xFF241400)
-
-val EmeraldReady = Color(0xFF10B981)
-val EmeraldContainer = Color(0xFF062E24)
-val OnEmerald = Color(0xFF022018)
-
-val CrimsonAlert = Color(0xFFEF4444)
-val CrimsonContainer = Color(0xFF3B1014)
-val OnCrimson = Color(0xFF2B0709)
-
-// Daylight Slate (Optional Light Mode)
-val SlateLightCanvas = Color(0xFFF4F7FB)
-val SlateLightSurface = Color(0xFFFFFFFF)
-val SlateLightContainer = Color(0xFFEAF0F7)
-val SlateLightContainerHigh = Color(0xFFDFE8F2)
-val SlateLightOutline = Color(0xFFBCC9DA)
-val SlateLightTextPrimary = Color(0xFF0F172A)
-val SlateLightTextSecondary = Color(0xFF475569)
-val CyanLightPrimary = Color(0xFF0284C7)
-val CyanLightContainer = Color(0xFFD8F1FE)
-val AmberLightSecondary = Color(0xFFD97706)
-val AmberLightContainer = Color(0xFFFEF3C7)
-val EmeraldLightTertiary = Color(0xFF059669)
-val EmeraldLightContainer = Color(0xFFD1FAE5)

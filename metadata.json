@@ -1,6 +1,6 @@
 {
-  "name": "Nexus Space",
-  "description": "Isolated Android workspace manager, game compatibility diagnostics, and SAF APK/OBB storage engine.",
+  "name": "CloneX Pro",
+  "description": "Multi app workspace manager, Google Suite diagnostics, Secret Zone vault, device info inspector, and SAF APK/OBB tools.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

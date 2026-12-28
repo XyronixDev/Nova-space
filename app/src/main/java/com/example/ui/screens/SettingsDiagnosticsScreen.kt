@@ -377,7 +377,7 @@ fun SettingsDiagnosticsScreen(
                             tint = MaterialTheme.colorScheme.primary
                         )
                         Text(
-                            text = "About Nexus Space",
+                            text = "About CloneX Pro",
                             style = MaterialTheme.typography.titleMedium,
                             color = MaterialTheme.colorScheme.onSurface
                         )
